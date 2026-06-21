@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>Registro de Usuario</title>
+</h:head>
+<h:body>
+    <h2>Formulario de Registro</h2>
+    <h:form id="frmRegistro">
+
+        <h:outputLabel for="nombre" value="Nombre: " />
+        <h:inputText id="nombre" value="#{registroBean.nombre}" />
+        <h:message for="nombre" style="color:red" />
+        <br/>
+
+        <h:outputLabel for="correo" value="Correo: " />
+        <h:inputText id="correo" value="#{registroBean.correo}">
+            <f:ajax event="blur" execute="@this" render="msjCorreo" />
+        </h:inputText>
+        <h:message id="msjCorreo" for="correo" style="color:red" />
+        <br/>
+
+        <h:commandButton value="Registrar" action="#{registroBean.registrar}">
+            <f:ajax execute="@form" render="@form" />
+        </h:commandButton>
+        <br/>
+
+        <h:outputText value="#{registroBean.mensajeExito}" style="color:green" />
+
+    </h:form>
+</h:body>
+</html>
